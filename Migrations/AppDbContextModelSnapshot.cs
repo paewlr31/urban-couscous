@@ -15,6 +15,34 @@ namespace BookSwap.Migrations
 #pragma warning disable 612, 618
             modelBuilder.HasAnnotation("ProductVersion", "7.0.18");
 
+            modelBuilder.Entity("BookSwap.Models.Book", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("ImageUrl")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("Books");
+                });
+
             modelBuilder.Entity("User", b =>
                 {
                     b.Property<int>("Id")
@@ -45,11 +73,22 @@ namespace BookSwap.Migrations
                         new
                         {
                             Id = 1,
-                            PasswordHash = "$2a$11$IH3TLcSu96U89WDNVdjEOewS2uZXCq05LbsWRsvGOsZmwV8Gt3fXi",
+                            PasswordHash = "$2a$11$K4N6GN0B4mWP1CeD8L2Ave8U5V9DTMPEZ/DzGAB67uI5HOsUFSbPi",
                             Role = "Admin",
-                            Token = "65fc0064-64e4-4791-886a-d214f41769d4",
+                            Token = "a2cb3e5f-ef29-4a67-80eb-67755177220e",
                             Username = "admin"
                         });
+                });
+
+            modelBuilder.Entity("BookSwap.Models.Book", b =>
+                {
+                    b.HasOne("User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
                 });
 #pragma warning restore 612, 618
         }
