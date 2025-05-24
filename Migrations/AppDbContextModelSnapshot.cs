@@ -27,6 +27,10 @@ namespace BookSwap.Migrations
 
                     b.Property<string>("Description")
                         .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("FourthImageUrl")
                         .HasColumnType("TEXT");
 
                     b.Property<string>("ImageUrl")
@@ -39,11 +43,9 @@ namespace BookSwap.Migrations
                     b.Property<string>("ThirdImageUrl")
                         .HasColumnType("TEXT");
 
-                    b.Property<string>("FourthImageUrl")
-                        .HasColumnType("TEXT");
-
                     b.Property<string>("Title")
                         .IsRequired()
+                        .HasMaxLength(10)
                         .HasColumnType("TEXT");
 
                     b.Property<int>("UserId")
@@ -54,6 +56,24 @@ namespace BookSwap.Migrations
                     b.HasIndex("UserId");
 
                     b.ToTable("Books");
+                });
+
+            modelBuilder.Entity("BookSwap.Models.UserProfile", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("ImagePath")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Username")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("UserProfiles");
                 });
 
             modelBuilder.Entity("User", b =>
@@ -86,9 +106,9 @@ namespace BookSwap.Migrations
                         new
                         {
                             Id = 1,
-                            PasswordHash = "$2a$11$GawXRiCs/4HzK55ZdUOERuFxgJKoiPLMjvwRVkdNC2Bh1ZCUC7ZdO",
+                            PasswordHash = "$2a$11$qMkj74mEbqd2iimI62uq0.X7EGGNrkG4TH.57ZGwWIuP3Jvi4C9RK",
                             Role = "Admin",
-                            Token = "08e43070-ef65-4b23-9b85-48b025c77c9b",
+                            Token = "7f2c211b-8625-4f36-ac55-be810f924f36",
                             Username = "admin"
                         });
                 });
