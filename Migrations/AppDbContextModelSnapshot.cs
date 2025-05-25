@@ -58,6 +58,34 @@ namespace BookSwap.Migrations
                     b.ToTable("Books");
                 });
 
+            modelBuilder.Entity("BookSwap.Models.Message", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Content")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("DateSent")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("ReceiverId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("SenderId")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ReceiverId");
+
+                    b.HasIndex("SenderId");
+
+                    b.ToTable("Messages");
+                });
+
             modelBuilder.Entity("BookSwap.Models.UserProfile", b =>
                 {
                     b.Property<int>("Id")
@@ -106,9 +134,9 @@ namespace BookSwap.Migrations
                         new
                         {
                             Id = 1,
-                            PasswordHash = "$2a$11$qMkj74mEbqd2iimI62uq0.X7EGGNrkG4TH.57ZGwWIuP3Jvi4C9RK",
+                            PasswordHash = "$2a$11$/S95Rp60ZvLuwlbJqHqsmecz4W3bcgFmy5nWdp9eihgDOmd8dpM/q",
                             Role = "Admin",
-                            Token = "7f2c211b-8625-4f36-ac55-be810f924f36",
+                            Token = "cad78774-c820-4069-82d3-fd4db22efd23",
                             Username = "admin"
                         });
                 });
@@ -122,6 +150,25 @@ namespace BookSwap.Migrations
                         .IsRequired();
 
                     b.Navigation("User");
+                });
+
+            modelBuilder.Entity("BookSwap.Models.Message", b =>
+                {
+                    b.HasOne("User", "Receiver")
+                        .WithMany()
+                        .HasForeignKey("ReceiverId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("User", "Sender")
+                        .WithMany()
+                        .HasForeignKey("SenderId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Receiver");
+
+                    b.Navigation("Sender");
                 });
 #pragma warning restore 612, 618
         }
