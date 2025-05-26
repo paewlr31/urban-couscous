@@ -17,6 +17,8 @@
                 <div class="card-body">
                     <h5 class="card-title">@book.Title</h5>
                     <p class="card-text">@book.Description</p>
+                    <p class="text-muted">Views: @book.Views</p>
+
                     <small class="text-muted">Added on: @book.DateAdded.ToString("yyyy-MM-dd HH:mm:ss") UTC</small>
                     <div class="d-flex align-items-center mt-2">
                         @if (profile != null)

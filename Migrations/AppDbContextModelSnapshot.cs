@@ -51,6 +51,9 @@ namespace BookSwap.Migrations
                     b.Property<int>("UserId")
                         .HasColumnType("INTEGER");
 
+                    b.Property<int>("Views")
+                        .HasColumnType("INTEGER");
+
                     b.HasKey("Id");
 
                     b.HasIndex("UserId");
@@ -141,9 +144,9 @@ namespace BookSwap.Migrations
                         new
                         {
                             Id = 1,
-                            PasswordHash = "$2a$11$iufXijExmP0IomkY8ka14O3eOUW5nGo.8es3dMPy2iQZ7.wglbTzi",
+                            PasswordHash = "$2a$11$fZh7RLd6nFZGoPFljx6pq.aNfRcsAtpQ7phwuAODiymmGPVqtKQbm",
                             Role = "Admin",
-                            Token = "f07200eb-1a16-401d-9d67-0360932e3aab",
+                            Token = "ece1b71c-7280-4a21-99e9-642e8f1cece2",
                             Username = "admin"
                         });
                 });
