@@ -89,6 +89,34 @@ namespace BookSwap.Migrations
                     b.ToTable("Messages");
                 });
 
+            modelBuilder.Entity("BookSwap.Models.SwapRequest", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("OfferedBookId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("TargetBookId")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("OfferedBookId");
+
+                    b.HasIndex("TargetBookId");
+
+                    b.ToTable("SwapRequests");
+                });
+
             modelBuilder.Entity("BookSwap.Models.UserProfile", b =>
                 {
                     b.Property<int>("Id")
@@ -144,9 +172,9 @@ namespace BookSwap.Migrations
                         new
                         {
                             Id = 1,
-                            PasswordHash = "$2a$11$fZh7RLd6nFZGoPFljx6pq.aNfRcsAtpQ7phwuAODiymmGPVqtKQbm",
+                            PasswordHash = "$2a$11$3Rh4esX94YnDkTAReGSLQOA8k0cVQCiVhDLr/Ah7fj4khHqZIx1pi",
                             Role = "Admin",
-                            Token = "ece1b71c-7280-4a21-99e9-642e8f1cece2",
+                            Token = "d6b114d3-e822-4d7e-bae3-6921cde879eb",
                             Username = "admin"
                         });
                 });
@@ -179,6 +207,25 @@ namespace BookSwap.Migrations
                     b.Navigation("Receiver");
 
                     b.Navigation("Sender");
+                });
+
+            modelBuilder.Entity("BookSwap.Models.SwapRequest", b =>
+                {
+                    b.HasOne("BookSwap.Models.Book", "OfferedBook")
+                        .WithMany()
+                        .HasForeignKey("OfferedBookId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("BookSwap.Models.Book", "TargetBook")
+                        .WithMany()
+                        .HasForeignKey("TargetBookId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("OfferedBook");
+
+                    b.Navigation("TargetBook");
                 });
 #pragma warning restore 612, 618
         }
