@@ -101,11 +101,17 @@ namespace BookSwap.Migrations
                     b.Property<int>("OfferedBookId")
                         .HasColumnType("INTEGER");
 
+                    b.Property<int?>("OfferedBookOwnerId")
+                        .HasColumnType("INTEGER");
+
                     b.Property<string>("Status")
                         .IsRequired()
                         .HasColumnType("TEXT");
 
                     b.Property<int>("TargetBookId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int?>("TargetBookOwnerId")
                         .HasColumnType("INTEGER");
 
                     b.HasKey("Id");
@@ -172,9 +178,9 @@ namespace BookSwap.Migrations
                         new
                         {
                             Id = 1,
-                            PasswordHash = "$2a$11$3Rh4esX94YnDkTAReGSLQOA8k0cVQCiVhDLr/Ah7fj4khHqZIx1pi",
+                            PasswordHash = "$2a$11$PHMpxiBUeBp9Z1RT2s6YJOlqKsIh4.Tv5jBwcFOJSyjCbViuaLl2e",
                             Role = "Admin",
-                            Token = "d6b114d3-e822-4d7e-bae3-6921cde879eb",
+                            Token = "6efd0588-d267-4718-b82c-d91b2f4d5dc6",
                             Username = "admin"
                         });
                 });
